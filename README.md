@@ -24,6 +24,7 @@ python -m src.report_part_b        # docs/modelling_report.md, models/model_regi
 python -m src.train_text           # ticket classifiers, embeddings, models/ticket_router.json (downloads all-MiniLM-L6-v2 once)
 python -m src.report_part_c        # docs/text_report.md
 python -m src.report_part_d        # policy store, MIN_SCORE (models/rag_config.json), docs/rag_report.md
+python -m src.report_part_e        # 12-turn session, invalid inputs, 8 scenarios, docs/agent_report.md
 ```
 
 ## Repository layout

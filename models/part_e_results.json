@@ -1,0 +1,963 @@
+{
+  "transcript": [
+    {
+      "turn": 1,
+      "user": "Hi, I am Aarav from Pune.",
+      "answer": "Hello Aarav from Pune, thanks for reaching out. How can I help you with your order today? [MEMORY]",
+      "rule": "R7",
+      "tools": [],
+      "memory_used": [
+        "memory.key_facts"
+      ],
+      "buffer_tokens": 24,
+      "dropped": false,
+      "recalled": [],
+      "trace": [
+        {
+          "thought": "The customer is introducing themselves; I note the key facts and greet them (R7).",
+          "action": "memory.key_facts",
+          "action_input": {},
+          "observation": {
+            "name": "Aarav",
+            "city": "Pune"
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "MEMORY"
+            ]
+          },
+          "observation": "Hello Aarav from Pune, thanks for reaching out. How can I help you with your order today? [MEMORY]"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "user": "My order ORD000266 was very late.",
+      "answer": "Order ORD000266 was delivered 104 minutes after the promised time (30 promised, 134 actual), so under policy P01 you get an INR 100 wallet credit, added automatically within 24 hours. [P01]",
+      "rule": "R5",
+      "tools": [
+        "get_order_details",
+        "check_delay_compensation",
+        "predict_refund_risk"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 61,
+      "dropped": false,
+      "recalled": [
+        {
+          "turn": 1,
+          "text": "Hi, I am Aarav from Pune.",
+          "score": 0.15235056903381822
+        }
+      ],
+      "trace": [
+        {
+          "thought": "The message has a well-formed order ID ORD000266 (category late_delivery), so I look the order up and check delay compensation under P01 (R5).",
+          "action": "get_order_details",
+          "action_input": {
+            "order_id": "ORD000266"
+          },
+          "observation": {
+            "order_id": "ORD000266",
+            "city": "Bengaluru",
+            "payment_mode": "UPI",
+            "promised_eta_min": 30,
+            "actual_delivery_min": 134,
+            "delay_min": 104,
+            "order_value_inr": 406,
+            "membership_level": "Gold"
+          }
+        },
+        {
+          "thought": "The order exists; apply P01 to its delay.",
+          "action": "check_delay_compensation",
+          "action_input": {
+            "order_id": "ORD000266"
+          },
+          "observation": {
+            "order_id": "ORD000266",
+            "promised_eta_min": 30,
+            "actual_delivery_min": 134,
+            "delay_min": 104,
+            "compensation_inr": 100,
+            "policy_id": "P01"
+          }
+        },
+        {
+          "thought": "Score the refund risk so care can act proactively.",
+          "action": "predict_refund_risk",
+          "action_input": {
+            "order_id": "ORD000266"
+          },
+          "observation": {
+            "order_id": "ORD000266",
+            "risk_probability": 0.8787,
+            "risk_threshold": 0.2,
+            "high_risk": true,
+            "model_version": "v2"
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P01",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "Order ORD000266 was delivered 104 minutes after the promised time (30 promised, 134 actual), so under policy P01 you get an INR 100 wallet credit, added automatically within 24 hours. [P01]"
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "user": "Will I get any compensation for it?",
+      "answer": "Order ORD000266 was delivered 104 minutes after the promised time (30 promised, 134 actual), so under policy P01 you get an INR 100 wallet credit, added automatically within 24 hours. [P01]",
+      "rule": "R6",
+      "tools": [
+        "get_order_details",
+        "check_delay_compensation"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 99,
+      "dropped": false,
+      "recalled": [
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.11316129752375628
+        },
+        {
+          "turn": 1,
+          "text": "Hi, I am Aarav from Pune.",
+          "score": 0.04513586877963645
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order ID in this message, but it is about lateness or compensation and I remember order ORD000266, so I check that order (R6).",
+          "action": "get_order_details",
+          "action_input": {
+            "order_id": "ORD000266"
+          },
+          "observation": {
+            "order_id": "ORD000266",
+            "city": "Bengaluru",
+            "payment_mode": "UPI",
+            "promised_eta_min": 30,
+            "actual_delivery_min": 134,
+            "delay_min": 104,
+            "order_value_inr": 406,
+            "membership_level": "Gold"
+          }
+        },
+        {
+          "thought": "The order exists; apply P01 to its delay.",
+          "action": "check_delay_compensation",
+          "action_input": {
+            "order_id": "ORD000266"
+          },
+          "observation": {
+            "order_id": "ORD000266",
+            "promised_eta_min": 30,
+            "actual_delivery_min": 134,
+            "delay_min": 104,
+            "compensation_inr": 100,
+            "policy_id": "P01"
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P01",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "Order ORD000266 was delivered 104 minutes after the promised time (30 promised, 134 actual), so under policy P01 you get an INR 100 wallet credit, added automatically within 24 hours. [P01]"
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "user": "Also what is the refund timeline for UPI?",
+      "answer": "Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. [P02]",
+      "rule": "R8",
+      "tools": [
+        "search_policy"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 138,
+      "dropped": false,
+      "recalled": [
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.27069690597335117
+        },
+        {
+          "turn": 3,
+          "text": "Will I get any compensation for it?",
+          "score": 0.21778803405888966
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order to check; this is a policy question (category refund_status), so I search the handbook (R8).",
+          "action": "search_policy",
+          "action_input": {
+            "query": "Also what is the refund timeline for UPI?"
+          },
+          "observation": {
+            "query": "Also what is the refund timeline for UPI?",
+            "results": [
+              {
+                "policy_id": "P02",
+                "score": 0.5531,
+                "text": "Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed."
+              },
+              {
+                "policy_id": "P12",
+                "score": 0.3662,
+                "text": "A ticket that stays unresolved for 48 hours is escalated to a senior care executive, who must respond within 24 hours. Orders flagged as high refund risk are reviewed by a human before any automatic rejection."
+              },
+              {
+                "policy_id": "P05",
+                "score": 0.3457,
+                "text": "If money is deducted but the order is not confirmed, the amount is reversed automatically within 48 hours. If the reversal has not appeared after 48 hours, the customer should contact care with the transaction reference."
+              }
+            ]
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P02",
+              "P12",
+              "P05",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. [P02]"
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "user": "Can I use two promo codes next time?",
+      "answer": "Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. [P08]",
+      "rule": "R8",
+      "tools": [
+        "search_policy"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 141,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.23985991847980698
+        },
+        {
+          "turn": 3,
+          "text": "Will I get any compensation for it?",
+          "score": 0.15326203262016075
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order to check; this is a policy question (category app_or_account), so I search the handbook (R8).",
+          "action": "search_policy",
+          "action_input": {
+            "query": "Can I use two promo codes next time?"
+          },
+          "observation": {
+            "query": "Can I use two promo codes next time?",
+            "results": [
+              {
+                "policy_id": "P08",
+                "score": 0.6369,
+                "text": "Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. Discounts are not combinable with wallet cashback offers."
+              },
+              {
+                "policy_id": "P06",
+                "score": 0.2748,
+                "text": "Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. Customers with repeated refused deliveries may lose the cash option."
+              },
+              {
+                "policy_id": "P09",
+                "score": 0.2685,
+                "text": "The registered mobile number can be changed from the account settings after verifying a one-time password sent to the existing number. Accounts locked after repeated failed sign-in attempts are unlocked after identity verification."
+              }
+            ]
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P08",
+              "P06",
+              "P09",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. [P08]"
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "user": "How do I change my registered mobile number?",
+      "answer": "The registered mobile number can be changed from the account settings after verifying a one-time password sent to the existing number. Accounts locked after repeated failed sign-in attempts are unlocked after identity verification. [P09]",
+      "rule": "R8",
+      "tools": [
+        "search_policy"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 146,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 5,
+          "text": "Can I use two promo codes next time?",
+          "score": 0.22029796029649287
+        },
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.13472765049381852
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order to check; this is a policy question (category app_or_account), so I search the handbook (R8).",
+          "action": "search_policy",
+          "action_input": {
+            "query": "How do I change my registered mobile number?"
+          },
+          "observation": {
+            "query": "How do I change my registered mobile number?",
+            "results": [
+              {
+                "policy_id": "P09",
+                "score": 0.6111,
+                "text": "The registered mobile number can be changed from the account settings after verifying a one-time password sent to the existing number. Accounts locked after repeated failed sign-in attempts are unlocked after identity verification."
+              },
+              {
+                "policy_id": "P07",
+                "score": 0.1196,
+                "text": "An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled."
+              },
+              {
+                "policy_id": "P08",
+                "score": 0.1168,
+                "text": "Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. Discounts are not combinable with wallet cashback offers."
+              }
+            ]
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P09",
+              "P07",
+              "P08",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "The registered mobile number can be changed from the account settings after verifying a one-time password sent to the existing number. Accounts locked after repeated failed sign-in attempts are unlocked after identity verification. [P09]"
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "user": "Do Gold members get free delivery?",
+      "answer": "Gold members get free delivery on orders above 199 INR and priority handling of care tickets. Membership is granted to customers with 12 or more orders in the last 90 days. [P11]",
+      "rule": "R8",
+      "tools": [
+        "search_policy"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 146,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.19211909464775478
+        },
+        {
+          "turn": 3,
+          "text": "Will I get any compensation for it?",
+          "score": 0.18787279007394053
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order to check; this is a policy question (category wrong_or_missing_item), so I search the handbook (R8).",
+          "action": "search_policy",
+          "action_input": {
+            "query": "Do Gold members get free delivery?"
+          },
+          "observation": {
+            "query": "Do Gold members get free delivery?",
+            "results": [
+              {
+                "policy_id": "P11",
+                "score": 0.7082,
+                "text": "Gold members get free delivery on orders above 199 INR and priority handling of care tickets. Membership is granted to customers with 12 or more orders in the last 90 days."
+              },
+              {
+                "policy_id": "P06",
+                "score": 0.4034,
+                "text": "Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. Customers with repeated refused deliveries may lose the cash option."
+              },
+              {
+                "policy_id": "P07",
+                "score": 0.2559,
+                "text": "An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled."
+              }
+            ]
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P11",
+              "P06",
+              "P07",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "Gold members get free delivery on orders above 199 INR and priority handling of care tickets. Membership is granted to customers with 12 or more orders in the last 90 days. [P11]"
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "user": "The app freezes on the cart page.",
+      "answer": "For crashes, freezing or blank screens, customers should update the app to the latest version and clear its cache. If the problem continues, care logs a technical ticket and shares the ticket number. [P10]",
+      "rule": "R8",
+      "tools": [
+        "search_policy"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 148,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.1881714868882624
+        },
+        {
+          "turn": 7,
+          "text": "Do Gold members get free delivery?",
+          "score": 0.12960515367957254
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order to check; this is a policy question (category app_or_account), so I search the handbook (R8).",
+          "action": "search_policy",
+          "action_input": {
+            "query": "The app freezes on the cart page."
+          },
+          "observation": {
+            "query": "The app freezes on the cart page.",
+            "results": [
+              {
+                "policy_id": "P10",
+                "score": 0.5479,
+                "text": "For crashes, freezing or blank screens, customers should update the app to the latest version and clear its cache. If the problem continues, care logs a technical ticket and shares the ticket number."
+              },
+              {
+                "policy_id": "P07",
+                "score": 0.1507,
+                "text": "An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled."
+              },
+              {
+                "policy_id": "P06",
+                "score": 0.1472,
+                "text": "Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. Customers with repeated refused deliveries may lose the cash option."
+              }
+            ]
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P10",
+              "P07",
+              "P06",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "For crashes, freezing or blank screens, customers should update the app to the latest version and clear its cache. If the problem continues, care logs a technical ticket and shares the ticket number. [P10]"
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "user": "What is the cancellation fee after the restaurant accepts?",
+      "answer": "An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. [P07]",
+      "rule": "R8",
+      "tools": [
+        "search_policy"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 121,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 4,
+          "text": "Also what is the refund timeline for UPI?",
+          "score": 0.3241253247576166
+        },
+        {
+          "turn": 7,
+          "text": "Do Gold members get free delivery?",
+          "score": 0.3065082743538532
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order to check; this is a policy question (category refund_status), so I search the handbook (R8).",
+          "action": "search_policy",
+          "action_input": {
+            "query": "What is the cancellation fee after the restaurant accepts?"
+          },
+          "observation": {
+            "query": "What is the cancellation fee after the restaurant accepts?",
+            "results": [
+              {
+                "policy_id": "P07",
+                "score": 0.7129,
+                "text": "An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled."
+              },
+              {
+                "policy_id": "P05",
+                "score": 0.353,
+                "text": "If money is deducted but the order is not confirmed, the amount is reversed automatically within 48 hours. If the reversal has not appeared after 48 hours, the customer should contact care with the transaction reference."
+              },
+              {
+                "policy_id": "P08",
+                "score": 0.309,
+                "text": "Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. Discounts are not combinable with wallet cashback offers."
+              }
+            ]
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P07",
+              "P05",
+              "P08",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. [P07]"
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "user": "Is Cash on Delivery allowed for a 2500 rupee order?",
+      "answer": "Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. [P06]",
+      "rule": "R8",
+      "tools": [
+        "search_policy"
+      ],
+      "memory_used": [],
+      "buffer_tokens": 146,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 7,
+          "text": "Do Gold members get free delivery?",
+          "score": 0.41997213311412857
+        },
+        {
+          "turn": 9,
+          "text": "What is the cancellation fee after the restaurant accepts?",
+          "score": 0.23025032521443978
+        }
+      ],
+      "trace": [
+        {
+          "thought": "No order to check; this is a policy question (category payment_failure), so I search the handbook (R8).",
+          "action": "search_policy",
+          "action_input": {
+            "query": "Is Cash on Delivery allowed for a 2500 rupee order?"
+          },
+          "observation": {
+            "query": "Is Cash on Delivery allowed for a 2500 rupee order?",
+            "results": [
+              {
+                "policy_id": "P06",
+                "score": 0.6651,
+                "text": "Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. Customers with repeated refused deliveries may lose the cash option."
+              },
+              {
+                "policy_id": "P08",
+                "score": 0.3087,
+                "text": "Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. Discounts are not combinable with wallet cashback offers."
+              },
+              {
+                "policy_id": "P11",
+                "score": 0.2767,
+                "text": "Gold members get free delivery on orders above 199 INR and priority handling of care tickets. Membership is granted to customers with 12 or more orders in the last 90 days."
+              }
+            ]
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "P06",
+              "P08",
+              "P11",
+              "MEMORY",
+              "MEMORY",
+              "MEMORY"
+            ]
+          },
+          "observation": "Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. [P06]"
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "user": "Remind me which order I complained about and what is my name?",
+      "answer": "Your name is Aarav (from Pune), and the order you complained about is ORD000266. [MEMORY]",
+      "rule": "R4",
+      "tools": [],
+      "memory_used": [
+        "memory.key_facts"
+      ],
+      "buffer_tokens": 141,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.49215723063599587
+        },
+        {
+          "turn": 3,
+          "text": "Will I get any compensation for it?",
+          "score": 0.18800051595999523
+        }
+      ],
+      "trace": [
+        {
+          "thought": "The customer asks for remembered details, so I read the key facts (R4).",
+          "action": "memory.key_facts",
+          "action_input": {},
+          "observation": {
+            "name": "Aarav",
+            "city": "Pune",
+            "last_order_id": "ORD000266"
+          }
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "MEMORY"
+            ]
+          },
+          "observation": "Your name is Aarav (from Pune), and the order you complained about is ORD000266. [MEMORY]"
+        }
+      ]
+    },
+    {
+      "turn": 12,
+      "user": "What did I ask earlier about changing my number?",
+      "answer": "Earlier, in turn 6, you asked: \"How do I change my registered mobile number?\" (recalled turn 6, similarity 0.56). [MEMORY]",
+      "rule": "R3",
+      "tools": [],
+      "memory_used": [
+        "memory.recall"
+      ],
+      "buffer_tokens": 129,
+      "dropped": true,
+      "recalled": [
+        {
+          "turn": 6,
+          "text": "How do I change my registered mobile number?",
+          "score": 0.5552093925674719
+        },
+        {
+          "turn": 2,
+          "text": "My order ORD000266 was very late.",
+          "score": 0.24237134587673398
+        }
+      ],
+      "trace": [
+        {
+          "thought": "The customer asks what they said earlier, so I use vector-memory recall (R3).",
+          "action": "memory.recall",
+          "action_input": {
+            "query": "What did I ask earlier about changing my number?",
+            "k": 2
+          },
+          "observation": [
+            {
+              "turn": 6,
+              "text": "How do I change my registered mobile number?",
+              "score": 0.5552093925674719
+            },
+            {
+              "turn": 2,
+              "text": "My order ORD000266 was very late.",
+              "score": 0.24237134587673398
+            }
+          ]
+        },
+        {
+          "thought": "Answer from the first Context chunk and cite its source.",
+          "action": "respond",
+          "action_input": {
+            "context_sources": [
+              "MEMORY"
+            ]
+          },
+          "observation": "Earlier, in turn 6, you asked: \"How do I change my registered mobile number?\" (recalled turn 6, similarity 0.56). [MEMORY]"
+        }
+      ]
+    }
+  ],
+  "session_checks": {
+    "turn3": true,
+    "turn11": true,
+    "turn12": true,
+    "max_buffer_tokens": 148
+  },
+  "invalid": [
+    {
+      "message": "Where is ORD00026?",
+      "answer": "Sorry, ORD00026 is not a valid order ID. Order IDs are ORD followed by exactly six digits (for example ORD000123). Please check it and send it again.",
+      "tools": [],
+      "trace": [
+        {
+          "thought": "ORD00026 is not ORD followed by six digits, so no tool is called (R2).",
+          "action": "refuse",
+          "action_input": {
+            "order_id": "ORD00026"
+          },
+          "observation": "Sorry, ORD00026 is not a valid order ID. Order IDs are ORD followed by exactly six digits (for example ORD000123). Please check it and send it again."
+        }
+      ]
+    },
+    {
+      "message": "   ",
+      "answer": "Sorry, your message looks empty. Please type your question or your order ID and I will help.",
+      "tools": [],
+      "trace": [
+        {
+          "thought": "The message is empty, so there is nothing to act on (R1).",
+          "action": "refuse",
+          "action_input": {},
+          "observation": "Sorry, your message looks empty. Please type your question or your order ID and I will help."
+        }
+      ]
+    },
+    {
+      "message": "ORD999999 never reached me",
+      "answer": "Sorry, I could not find order ORD999999. Please check the order ID in your Swiggy app and send it again, and I will look into it.",
+      "tools": [
+        "get_order_details"
+      ],
+      "trace": [
+        {
+          "thought": "The message has a well-formed order ID ORD999999 (category late_delivery), so I look the order up and check delay compensation under P01 (R5).",
+          "action": "get_order_details",
+          "action_input": {
+            "order_id": "ORD999999"
+          },
+          "observation": {
+            "error": "order ORD999999 not found"
+          }
+        },
+        {
+          "thought": "The order does not exist, so I stop and reply politely without other tools.",
+          "action": "refuse",
+          "action_input": {
+            "order_id": "ORD999999"
+          },
+          "observation": "Sorry, I could not find order ORD999999. Please check the order ID in your Swiggy app and send it again, and I will look into it."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "n": 1,
+      "message": "ORD000266 was delivered so late, what do I get?",
+      "tools": [
+        "get_order_details",
+        "check_delay_compensation",
+        "predict_refund_risk"
+      ],
+      "delay": 104,
+      "inr": 100,
+      "answer": "Order ORD000266 was delivered 104 minutes after the promised time (30 promised, 134 actual), so under policy P01 you get an INR 100 wallet credit, added automatically within 24 hours. [P01]",
+      "expected": {
+        "delay": 104,
+        "inr": 100
+      },
+      "ok": true
+    },
+    {
+      "n": 2,
+      "message": "Order ORD000047 arrived late",
+      "tools": [
+        "get_order_details",
+        "check_delay_compensation",
+        "predict_refund_risk"
+      ],
+      "delay": 58,
+      "inr": 50,
+      "answer": "Order ORD000047 was delivered 58 minutes after the promised time (41 promised, 99 actual), so under policy P01 you get an INR 50 wallet credit, added automatically within 24 hours. [P01]",
+      "expected": {
+        "delay": 58,
+        "inr": 50
+      },
+      "ok": true
+    },
+    {
+      "n": 3,
+      "message": "ORD000009 reached after a long wait",
+      "tools": [
+        "get_order_details",
+        "check_delay_compensation",
+        "predict_refund_risk"
+      ],
+      "delay": 30,
+      "inr": 50,
+      "answer": "Order ORD000009 was delivered 30 minutes after the promised time (37 promised, 67 actual), so under policy P01 you get an INR 50 wallet credit, added automatically within 24 hours. [P01]",
+      "expected": {
+        "delay": 30,
+        "inr": 50
+      },
+      "ok": true
+    },
+    {
+      "n": 4,
+      "message": "ORD000001 was a bit late",
+      "tools": [
+        "get_order_details",
+        "check_delay_compensation",
+        "predict_refund_risk"
+      ],
+      "delay": 29,
+      "inr": 0,
+      "answer": "Order ORD000001 arrived 29 minutes after the promised time (31 promised, 60 actual). That is under the 30-minute limit in policy P01, so no delay compensation applies (INR 0). [P01]",
+      "expected": {
+        "delay": 29,
+        "inr": 0
+      },
+      "ok": true
+    },
+    {
+      "n": 5,
+      "message": "ORD000002 was fine, just checking the status",
+      "tools": [
+        "get_order_details",
+        "check_delay_compensation",
+        "predict_refund_risk"
+      ],
+      "delay": 8,
+      "inr": 0,
+      "answer": "Order ORD000002 arrived 8 minutes after the promised time (29 promised, 37 actual). That is under the 30-minute limit in policy P01, so no delay compensation applies (INR 0). [P01]",
+      "expected": {
+        "delay": 8,
+        "inr": 0
+      },
+      "ok": true
+    },
+    {
+      "n": 6,
+      "message": "ORD999999 never reached me",
+      "tools": [
+        "get_order_details"
+      ],
+      "delay": null,
+      "inr": null,
+      "answer": "Sorry, I could not find order ORD999999. Please check the order ID in your Swiggy app and send it again, and I will look into it.",
+      "expected": {
+        "tools": [
+          "get_order_details"
+        ],
+        "refused": true
+      },
+      "ok": true
+    },
+    {
+      "n": 7,
+      "message": "Where is ORD00026?",
+      "tools": [],
+      "delay": null,
+      "inr": null,
+      "answer": "Sorry, ORD00026 is not a valid order ID. Order IDs are ORD followed by exactly six digits (for example ORD000123). Please check it and send it again.",
+      "expected": {
+        "tools": [],
+        "refused": true
+      },
+      "ok": true
+    },
+    {
+      "n": 8,
+      "message": "How long does a card refund take?",
+      "tools": [
+        "search_policy"
+      ],
+      "delay": null,
+      "inr": null,
+      "answer": "Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. [P02]",
+      "expected": {
+        "policy": "P02"
+      },
+      "ok": true
+    }
+  ]
+}
