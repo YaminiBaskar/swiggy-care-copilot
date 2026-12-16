@@ -18,6 +18,9 @@ python src/generate_data.py        # data/raw/orders.csv, tickets.csv, policies.
 python -m src.data                 # data/processed/orders_clean.csv
 python -m src.features             # data/processed/orders_features.csv
 python -m src.report_part_a        # docs/data_audit.md, docs/eda_findings.md
+python -m src.segments             # customer segments, orders_model.csv, models/segmenter.pkl
+python -m src.train                # models/model_v1.pkl, model_v2.pkl, part_b_results.json (about 3 minutes)
+python -m src.report_part_b        # docs/modelling_report.md, models/model_registry.md
 ```
 
 ## Repository layout
@@ -32,4 +35,4 @@ docs/              Markdown reports for Parts A to F
 ```
 
 ## Versions used
-Python 3.13, NumPy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1. Generator output matches the brief's reference counts: 4,080 raw rows, 80 duplicates, 4,000 unique orders, 1,048 customers, 427 refunds (10.675%).
+Python 3.14 (macOS, Apple Silicon), NumPy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1, XGBoost 3.4.1 (pinned in requirements.txt; the exact versions of each run are printed at the top of docs/data_audit.md). Generator output matches the brief's reference counts: 4,080 raw rows, 80 duplicates, 4,000 unique orders, 1,048 customers, 427 refunds (10.675%).
