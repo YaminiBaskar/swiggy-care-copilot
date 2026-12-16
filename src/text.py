@@ -58,12 +58,15 @@ def tfidf_manual(corpus, doc_index, term):
     return tf * idf
 
 
-def embed(texts, batch_size=64):
-    """Encode lightly cleaned texts with all-MiniLM-L6-v2 (downloaded once, then cached locally)."""
+def embed(texts, batch_size=64, clean=True):
+    """Encode texts with all-MiniLM-L6-v2 (downloaded once, then cached locally; runs on CPU).
+    clean=True applies light_clean first (tickets); clean=False keeps the text as written
+    (policy chunks, queries and memory turns in Parts D and E)."""
     from sentence_transformers import SentenceTransformer
     if "st" not in _cache:
         _cache["st"] = SentenceTransformer(EMBED_MODEL, device="cpu")  # CPU: MPS crashes on macOS 14
-    E = _cache["st"].encode([light_clean(t) for t in texts], batch_size=batch_size, show_progress_bar=False)
+    texts = [light_clean(t) for t in texts] if clean else [str(t) for t in texts]
+    E = _cache["st"].encode(texts, batch_size=batch_size, show_progress_bar=False)
     assert E.shape[1] == 384, f"expected 384 embedding columns, got {E.shape[1]}"
     return E
 
