@@ -1,6 +1,7 @@
 numpy==2.5.3
 pandas==3.0.5
 scikit-learn==1.9.1
+scipy==1.18.1
 xgboost==3.4.1
 torch==2.15.0
 sentence-transformers==6.3.0
