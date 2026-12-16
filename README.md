@@ -21,6 +21,8 @@ python -m src.report_part_a        # docs/data_audit.md, docs/eda_findings.md
 python -m src.segments             # customer segments, orders_model.csv, models/segmenter.pkl
 python -m src.train                # models/model_v1.pkl, model_v2.pkl, part_b_results.json (about 3 minutes)
 python -m src.report_part_b        # docs/modelling_report.md, models/model_registry.md
+python -m src.train_text           # ticket classifiers, embeddings, models/ticket_router.json (downloads all-MiniLM-L6-v2 once)
+python -m src.report_part_c        # docs/text_report.md
 ```
 
 ## Repository layout
