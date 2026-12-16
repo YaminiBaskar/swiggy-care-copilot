@@ -1,0 +1,4 @@
+segment,customers,mean_orders_last_90d,mean_avg_order_value_inr,mean_customer_tenure_days,refund_rate_pct,segment_name
+0,366,2.22,325.95,60.99,11.41,New occasional
+1,412,14.0,278.58,704.57,9.9,Frequent regulars
+2,270,5.12,740.0,510.99,12.78,Loyal occasional
