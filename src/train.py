@@ -21,7 +21,6 @@ from sklearn.model_selection import (GridSearchCV, RandomizedSearchCV, Stratifie
                                      cross_val_score, train_test_split)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from xgboost import XGBClassifier
 
 from src.features import DISTANCE_LABELS
 from src.segments import CHOSEN_K, ORDERS_MODEL
@@ -70,6 +69,7 @@ def rf_model(**kw):
 
 
 def xgb_model(**kw):
+    from xgboost import XGBClassifier  # imported here so predict/agent code never needs libomp
     return XGBClassifier(random_state=SEED, eval_metric="logloss", n_jobs=-1, **kw)
 
 
