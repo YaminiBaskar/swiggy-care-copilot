@@ -62,7 +62,7 @@ def embed(texts, batch_size=64):
     """Encode lightly cleaned texts with all-MiniLM-L6-v2 (downloaded once, then cached locally)."""
     from sentence_transformers import SentenceTransformer
     if "st" not in _cache:
-        _cache["st"] = SentenceTransformer(EMBED_MODEL)
+        _cache["st"] = SentenceTransformer(EMBED_MODEL, device="cpu")  # CPU: MPS crashes on macOS 14
     E = _cache["st"].encode([light_clean(t) for t in texts], batch_size=batch_size, show_progress_bar=False)
     assert E.shape[1] == 384, f"expected 384 embedding columns, got {E.shape[1]}"
     return E

@@ -1,0 +1,431 @@
+{
+  "examples": [
+    {
+      "original": "I was promised a refund but nothing has come back to my account, very disappointed!!!",
+      "clean": "i was promised a refund but nothing has come back to my account very disappointed",
+      "preprocessed": "promis refund come account disappoint"
+    },
+    {
+      "original": "GOT PANEER INSTEAD OF CHICKEN, WRONG ITEM DELIVERED, THIS IS URGENT",
+      "clean": "got paneer instead of chicken wrong item delivered this is urgent",
+      "preprocessed": "got paneer instead chicken wrong item deliv urgent"
+    },
+    {
+      "original": "CARD WAS CHARGED AND THE APP SAYS PAYMENT PENDING, THIS IS URGENT",
+      "clean": "card was charged and the app says payment pending this is urgent",
+      "preprocessed": "card charg app say payment pend urgent"
+    },
+    {
+      "original": "incomplete order delivered, the raita is absent https://help.example.com/t/6474",
+      "clean": "incomplete order delivered the raita is absent",
+      "preprocessed": "incomplet order deliv raita absent"
+    },
+    {
+      "original": "MONEY GOT DEBITED FROM MY ACCOUNT BUT THE ORDER WAS NOT CONFIRMED, ALSO FOOD QUALITY WAS TERRIBLE, KINDLY RESOLVE",
+      "clean": "money got debited from my account but the order was not confirmed also food quality was terrible kindly resolve",
+      "preprocessed": "money got debit account order confirm food qualiti terribl kindli resolv"
+    }
+  ],
+  "clean_check": {
+    "tickets": 900,
+    "tokens_not_letters": 0
+  },
+  "matrices": {
+    "vocab": 170,
+    "bow_shape": [
+      900,
+      170
+    ],
+    "tfidf_shape": [
+      900,
+      170
+    ],
+    "bow_zero_pct": 96.12549019607843,
+    "tfidf_zero_pct": 96.12549019607843
+  },
+  "manual": {
+    "index": 0,
+    "ticket_id": "T0545",
+    "text": "I was promised a refund but nothing has come back to my account, very disappointed!!!",
+    "tokens": [
+      "promis",
+      "refund",
+      "come",
+      "account",
+      "disappoint"
+    ],
+    "term": "refund",
+    "count": 1,
+    "total": 5,
+    "N": 900,
+    "df": 129,
+    "value": 0.38851647179252774,
+    "top5": [
+      [
+        "come",
+        0.716703787691222
+      ],
+      [
+        "promis",
+        0.5626821433520073
+      ],
+      [
+        "account",
+        0.522548004259577
+      ],
+      [
+        "disappoint",
+        0.5079429772565991
+      ],
+      [
+        "refund",
+        0.38851647179252774
+      ]
+    ]
+  },
+  "balance": {
+    "app_or_account": 150,
+    "food_quality": 150,
+    "late_delivery": 150,
+    "payment_failure": 150,
+    "refund_status": 150,
+    "wrong_or_missing_item": 150
+  },
+  "clf1": {
+    "per_class": {
+      "app_or_account": {
+        "precision": 0.9032258064516129,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9180327868852459,
+        "support": 30.0
+      },
+      "food_quality": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 30.0
+      },
+      "late_delivery": {
+        "precision": 0.9354838709677419,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9508196721311475,
+        "support": 30.0
+      },
+      "payment_failure": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 30.0
+      },
+      "refund_status": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1-score": 0.9473684210526315,
+        "support": 30.0
+      },
+      "wrong_or_missing_item": {
+        "precision": 0.9354838709677419,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9508196721311475,
+        "support": 30.0
+      }
+    },
+    "macro_f1": 0.9500499548438923,
+    "cm": [
+      [
+        28,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        28,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        29,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        27,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        29
+      ]
+    ]
+  },
+  "clf2": {
+    "per_class": {
+      "app_or_account": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 30.0
+      },
+      "food_quality": {
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9830508474576272,
+        "support": 30.0
+      },
+      "late_delivery": {
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9830508474576272,
+        "support": 30.0
+      },
+      "payment_failure": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 30.0
+      },
+      "refund_status": {
+        "precision": 0.9655172413793104,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9491525423728814,
+        "support": 30.0
+      },
+      "wrong_or_missing_item": {
+        "precision": 0.967741935483871,
+        "recall": 1.0,
+        "f1-score": 0.9836065573770492,
+        "support": 30.0
+      }
+    },
+    "macro_f1": 0.9777671216915094,
+    "cm": [
+      [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        29,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        29,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        28,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        30
+      ]
+    ],
+    "losses": [
+      [
+        10,
+        1.6914762258529663
+      ],
+      [
+        20,
+        1.5239427089691162
+      ],
+      [
+        30,
+        1.3012058734893799
+      ],
+      [
+        40,
+        1.048864722251892
+      ],
+      [
+        50,
+        0.7924115657806396
+      ],
+      [
+        60,
+        0.5848307013511658
+      ],
+      [
+        70,
+        0.42742669582366943
+      ],
+      [
+        80,
+        0.3351568579673767
+      ],
+      [
+        90,
+        0.2649718225002289
+      ],
+      [
+        100,
+        0.21871666610240936
+      ],
+      [
+        110,
+        0.19339637458324432
+      ],
+      [
+        120,
+        0.16695402562618256
+      ],
+      [
+        130,
+        0.14619706571102142
+      ],
+      [
+        140,
+        0.13694538176059723
+      ],
+      [
+        150,
+        0.1264500916004181
+      ],
+      [
+        160,
+        0.09632439911365509
+      ],
+      [
+        170,
+        0.09677553176879883
+      ],
+      [
+        180,
+        0.08755398541688919
+      ],
+      [
+        190,
+        0.07805249840021133
+      ],
+      [
+        200,
+        0.07499444484710693
+      ]
+    ],
+    "train_acc": 0.9902777671813965,
+    "test_acc": 0.9777777777777777,
+    "lr": 0.001,
+    "epochs": 200,
+    "dropout": 0.3,
+    "hidden": 128
+  },
+  "errors": [
+    {
+      "ticket_id": "T0596",
+      "text": "Cancelled my order last week and the money has not returned, also they packed the wrong item and forgot the extra side, this is urgent!!!",
+      "true": "refund_status",
+      "pred": "wrong_or_missing_item",
+      "classifier": "MiniLM + MLP",
+      "other_correct": false
+    },
+    {
+      "ticket_id": "T0514",
+      "text": "cancelled my order last week and the money has not returned, also the app crashes every time I open the cart, thanks order #ORD000755 @support #worstservice",
+      "true": "refund_status",
+      "pred": "app_or_account",
+      "classifier": "MiniLM + MLP",
+      "other_correct": false
+    },
+    {
+      "ticket_id": "T0646",
+      "text": "The food was cold and tasted stale when it arrived, also i was promised a refund but nothing has come back to my account, this is urgent!!!",
+      "true": "food_quality",
+      "pred": "refund_status",
+      "classifier": "MiniLM + MLP",
+      "other_correct": true
+    },
+    {
+      "ticket_id": "T0091",
+      "text": "the delivery partner is taking forever and the tracker is stuck, also the promo code field does not load and the screen goes blank",
+      "true": "late_delivery",
+      "pred": "app_or_account",
+      "classifier": "MiniLM + MLP",
+      "other_correct": false
+    },
+    {
+      "ticket_id": "T0547",
+      "text": "refund shows processed but I have not received it in my bank, also transaction declined error but balance reduced, thanks",
+      "true": "refund_status",
+      "pred": "payment_failure",
+      "classifier": "TF-IDF + logistic regression",
+      "other_correct": true
+    },
+    {
+      "ticket_id": "T0177",
+      "text": "MY COLD COFFEE WAS NOT IN THE PACKAGE AT ALL, ALSO THE DELIVERY PARTNER IS TAKING FOREVER AND THE TRACKER IS STUCK order #ORD000288 @support #worstservice",
+      "true": "wrong_or_missing_item",
+      "pred": "late_delivery",
+      "classifier": "TF-IDF + logistic regression",
+      "other_correct": true
+    },
+    {
+      "ticket_id": "T0744",
+      "text": "FOUND A HAIR IN MY BUTTER NAAN, THIS IS UNHYGIENIC, ALSO THE APP CRASHES EVERY TIME I OPEN THE CART",
+      "true": "food_quality",
+      "pred": "app_or_account",
+      "classifier": "TF-IDF + logistic regression",
+      "other_correct": true
+    },
+    {
+      "ticket_id": "T0836",
+      "text": "kyc verification is stuck and I cannot continue, also the delivery partner is taking forever and the tracker is stuck",
+      "true": "app_or_account",
+      "pred": "late_delivery",
+      "classifier": "TF-IDF + logistic regression",
+      "other_correct": true
+    }
+  ],
+  "chosen": "mlp"
+}
