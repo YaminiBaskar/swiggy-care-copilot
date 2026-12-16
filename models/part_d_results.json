@@ -1,0 +1,634 @@
+{
+  "n_section": 12,
+  "n_fixed": 15,
+  "chars": 2976,
+  "shapes": {
+    "section": [
+      12,
+      384
+    ],
+    "fixed": [
+      15,
+      384
+    ]
+  },
+  "cosine": {
+    "pairs": 27,
+    "max_diff": 1.4432899320127035e-15
+  },
+  "eval": [
+    {
+      "n": 1,
+      "q": "My food reached after an hour, do I get anything for the wait?",
+      "gold": "P01",
+      "sec_top": [
+        "P04",
+        "P03",
+        "P01"
+      ],
+      "sec_score": 0.3832057627947892,
+      "fix_top": [
+        "F004",
+        "F000",
+        "F008"
+      ],
+      "fix_score": 0.4104924384237405,
+      "fix_top_policies": [
+        [
+          "P03",
+          "P04"
+        ],
+        [
+          "P01"
+        ],
+        [
+          "P07"
+        ]
+      ],
+      "kw_top": [
+        "P04"
+      ],
+      "kw_score": 2,
+      "sec_hit1": false,
+      "sec_hit3": true,
+      "fix_hit1": false,
+      "fix_hit3": true,
+      "kw_hit1": false,
+      "kw_hit3": false
+    },
+    {
+      "n": 2,
+      "q": "How long until the money is back in my bank account after cancelling?",
+      "gold": "P02",
+      "sec_top": [
+        "P02",
+        "P05",
+        "P07"
+      ],
+      "sec_score": 0.52584743459613,
+      "fix_top": [
+        "F002",
+        "F006",
+        "F008"
+      ],
+      "fix_score": 0.48179949724012855,
+      "fix_top_policies": [
+        [
+          "P02"
+        ],
+        [
+          "P05",
+          "P06"
+        ],
+        [
+          "P07"
+        ]
+      ],
+      "kw_top": [
+        "P05",
+        "P09"
+      ],
+      "kw_score": 1,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": false,
+      "kw_hit3": false
+    },
+    {
+      "n": 3,
+      "q": "They forgot to include my raita",
+      "gold": "P03",
+      "sec_top": [
+        "P03",
+        "P11",
+        "P08"
+      ],
+      "sec_score": 0.25924141346191815,
+      "fix_top": [
+        "F003",
+        "F012",
+        "F013"
+      ],
+      "fix_score": 0.27396532763934994,
+      "fix_top_policies": [
+        [
+          "P02",
+          "P03"
+        ],
+        [
+          "P10",
+          "P11"
+        ],
+        [
+          "P11",
+          "P12"
+        ]
+      ],
+      "kw_top": [],
+      "kw_score": 0,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": false,
+      "kw_hit3": false
+    },
+    {
+      "n": 4,
+      "q": "The biryani was stone cold and soggy when it arrived",
+      "gold": "P04",
+      "sec_top": [
+        "P04",
+        "P03",
+        "P10"
+      ],
+      "sec_score": 0.23518131619430335,
+      "fix_top": [
+        "F004",
+        "F002",
+        "F003"
+      ],
+      "fix_score": 0.24879797238026136,
+      "fix_top_policies": [
+        [
+          "P03",
+          "P04"
+        ],
+        [
+          "P02"
+        ],
+        [
+          "P02",
+          "P03"
+        ]
+      ],
+      "kw_top": [
+        "P04"
+      ],
+      "kw_score": 1,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": true,
+      "kw_hit3": true
+    },
+    {
+      "n": 5,
+      "q": "Amount debited from my UPI but the order did not go through",
+      "gold": "P05",
+      "sec_top": [
+        "P05",
+        "P06",
+        "P07"
+      ],
+      "sec_score": 0.4813160509128443,
+      "fix_top": [
+        "F005",
+        "F006",
+        "F007"
+      ],
+      "fix_score": 0.4708083938467433,
+      "fix_top_policies": [
+        [
+          "P04",
+          "P05"
+        ],
+        [
+          "P05",
+          "P06"
+        ],
+        [
+          "P06",
+          "P07"
+        ]
+      ],
+      "kw_top": [
+        "P02",
+        "P01",
+        "P05"
+      ],
+      "kw_score": 2,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": false,
+      "kw_hit3": true
+    },
+    {
+      "n": 6,
+      "q": "Can I pay by cash for a 3000 rupee order?",
+      "gold": "P06",
+      "sec_top": [
+        "P06",
+        "P08",
+        "P05"
+      ],
+      "sec_score": 0.5298812745099301,
+      "fix_top": [
+        "F007",
+        "F000",
+        "F005"
+      ],
+      "fix_score": 0.4993951972242222,
+      "fix_top_policies": [
+        [
+          "P06",
+          "P07"
+        ],
+        [
+          "P01"
+        ],
+        [
+          "P04",
+          "P05"
+        ]
+      ],
+      "kw_top": [
+        "P01",
+        "P02",
+        "P05"
+      ],
+      "kw_score": 1,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": false,
+      "kw_hit3": false
+    },
+    {
+      "n": 7,
+      "q": "I changed my mind right after placing the order, any charge?",
+      "gold": "P07",
+      "sec_top": [
+        "P07",
+        "P08",
+        "P03"
+      ],
+      "sec_score": 0.3642270210443621,
+      "fix_top": [
+        "F008",
+        "F005",
+        "F014"
+      ],
+      "fix_score": 0.47813589182136246,
+      "fix_top_policies": [
+        [
+          "P07"
+        ],
+        [
+          "P04",
+          "P05"
+        ],
+        [
+          "P12"
+        ]
+      ],
+      "kw_top": [
+        "P07",
+        "P01",
+        "P02"
+      ],
+      "kw_score": 3,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": true,
+      "kw_hit3": true
+    },
+    {
+      "n": 8,
+      "q": "Can I use two coupons together?",
+      "gold": "P08",
+      "sec_top": [
+        "P08",
+        "P06",
+        "P07"
+      ],
+      "sec_score": 0.39188199872060275,
+      "fix_top": [
+        "F009",
+        "F008",
+        "F007"
+      ],
+      "fix_score": 0.3795851316572904,
+      "fix_top_policies": [
+        [
+          "P07",
+          "P08"
+        ],
+        [
+          "P07"
+        ],
+        [
+          "P06",
+          "P07"
+        ]
+      ],
+      "kw_top": [],
+      "kw_score": 0,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": false,
+      "kw_hit3": false
+    },
+    {
+      "n": 9,
+      "q": "I got a new SIM and need to update my registered number",
+      "gold": "P09",
+      "sec_top": [
+        "P09",
+        "P10",
+        "P06"
+      ],
+      "sec_score": 0.4738337713727472,
+      "fix_top": [
+        "F010",
+        "F011",
+        "F012"
+      ],
+      "fix_score": 0.3646236561289182,
+      "fix_top_policies": [
+        [
+          "P08",
+          "P09"
+        ],
+        [
+          "P09",
+          "P10"
+        ],
+        [
+          "P10",
+          "P11"
+        ]
+      ],
+      "kw_top": [
+        "P09",
+        "P10",
+        "P01"
+      ],
+      "kw_score": 2,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": true,
+      "kw_hit3": true
+    },
+    {
+      "n": 10,
+      "q": "The app freezes whenever I open the cart",
+      "gold": "P10",
+      "sec_top": [
+        "P10",
+        "P04",
+        "P06"
+      ],
+      "sec_score": 0.5293321273090812,
+      "fix_top": [
+        "F012",
+        "F011",
+        "F003"
+      ],
+      "fix_score": 0.410987282822646,
+      "fix_top_policies": [
+        [
+          "P10",
+          "P11"
+        ],
+        [
+          "P09",
+          "P10"
+        ],
+        [
+          "P02",
+          "P03"
+        ]
+      ],
+      "kw_top": [
+        "P10"
+      ],
+      "kw_score": 1,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": true,
+      "kw_hit3": true
+    },
+    {
+      "n": 11,
+      "q": "Do Gold members pay delivery fee on small orders?",
+      "gold": "P11",
+      "sec_top": [
+        "P11",
+        "P06",
+        "P07"
+      ],
+      "sec_score": 0.6077483869918183,
+      "fix_top": [
+        "F007",
+        "F000",
+        "F008"
+      ],
+      "fix_score": 0.48403826722327575,
+      "fix_top_policies": [
+        [
+          "P06",
+          "P07"
+        ],
+        [
+          "P01"
+        ],
+        [
+          "P07"
+        ]
+      ],
+      "kw_top": [
+        "P11",
+        "P06",
+        "P01"
+      ],
+      "kw_score": 4,
+      "sec_hit1": true,
+      "sec_hit3": true,
+      "fix_hit1": false,
+      "fix_hit3": false,
+      "kw_hit1": true,
+      "kw_hit3": true
+    },
+    {
+      "n": 12,
+      "q": "Nobody solved my issue for three days, who do I talk to?",
+      "gold": "P12",
+      "sec_top": [
+        "P03",
+        "P10",
+        "P05"
+      ],
+      "sec_score": 0.31564159506491984,
+      "fix_top": [
+        "F014",
+        "F012",
+        "F003"
+      ],
+      "fix_score": 0.30436925224637007,
+      "fix_top_policies": [
+        [
+          "P12"
+        ],
+        [
+          "P10",
+          "P11"
+        ],
+        [
+          "P02",
+          "P03"
+        ]
+      ],
+      "kw_top": [
+        "P02",
+        "P11"
+      ],
+      "kw_score": 1,
+      "sec_hit1": false,
+      "sec_hit3": false,
+      "fix_hit1": true,
+      "fix_hit3": true,
+      "kw_hit1": false,
+      "kw_hit3": false
+    }
+  ],
+  "min_score": 0.206,
+  "min_score_why": "The lowest top-1 score of a correctly retrieved in-scope question is 0.235 and the highest top-1 score of an out-of-scope question is 0.177. MIN_SCORE is set halfway between them, 0.206, so it separates the two groups with the widest margin on both sides.",
+  "checks": [
+    {
+      "q": "My food reached after an hour, do I get anything for the wait?",
+      "expected": "P01",
+      "top_id": "P04",
+      "score": 0.3832057627947892,
+      "answer": "Complaints about cold, stale, spilled or unhygienic food must be raised within 1 hour of delivery. Verified complaints receive a refund of up to 100 percent of the affected item value and the restaurant is flagged for review. [P04]",
+      "ok": false
+    },
+    {
+      "q": "How long until the money is back in my bank account after cancelling?",
+      "expected": "P02",
+      "top_id": "P02",
+      "score": 0.52584743459613,
+      "answer": "Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. [P02]",
+      "ok": true
+    },
+    {
+      "q": "They forgot to include my raita",
+      "expected": "P03",
+      "top_id": "P03",
+      "score": 0.25924141346191815,
+      "answer": "A missing or incorrect item must be reported within 2 hours of delivery. Care will either refund the value of the affected item or arrange a replacement delivery, whichever the customer prefers. [P03]",
+      "ok": true
+    },
+    {
+      "q": "The biryani was stone cold and soggy when it arrived",
+      "expected": "P04",
+      "top_id": "P04",
+      "score": 0.23518131619430335,
+      "answer": "Complaints about cold, stale, spilled or unhygienic food must be raised within 1 hour of delivery. Verified complaints receive a refund of up to 100 percent of the affected item value and the restaurant is flagged for review. [P04]",
+      "ok": true
+    },
+    {
+      "q": "Amount debited from my UPI but the order did not go through",
+      "expected": "P05",
+      "top_id": "P05",
+      "score": 0.4813160509128443,
+      "answer": "If money is deducted but the order is not confirmed, the amount is reversed automatically within 48 hours. If the reversal has not appeared after 48 hours, the customer should contact care with the transaction reference. [P05]",
+      "ok": true
+    },
+    {
+      "q": "Can I pay by cash for a 3000 rupee order?",
+      "expected": "P06",
+      "top_id": "P06",
+      "score": 0.5298812745099301,
+      "answer": "Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. [P06]",
+      "ok": true
+    },
+    {
+      "q": "I changed my mind right after placing the order, any charge?",
+      "expected": "P07",
+      "top_id": "P07",
+      "score": 0.3642270210443621,
+      "answer": "An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. [P07]",
+      "ok": true
+    },
+    {
+      "q": "Can I use two coupons together?",
+      "expected": "P08",
+      "top_id": "P08",
+      "score": 0.39188199872060275,
+      "answer": "Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. [P08]",
+      "ok": true
+    },
+    {
+      "q": "I got a new SIM and need to update my registered number",
+      "expected": "P09",
+      "top_id": "P09",
+      "score": 0.4738337713727472,
+      "answer": "The registered mobile number can be changed from the account settings after verifying a one-time password sent to the existing number. Accounts locked after repeated failed sign-in attempts are unlocked after identity verification. [P09]",
+      "ok": true
+    },
+    {
+      "q": "The app freezes whenever I open the cart",
+      "expected": "P10",
+      "top_id": "P10",
+      "score": 0.5293321273090812,
+      "answer": "For crashes, freezing or blank screens, customers should update the app to the latest version and clear its cache. If the problem continues, care logs a technical ticket and shares the ticket number. [P10]",
+      "ok": true
+    },
+    {
+      "q": "Do Gold members pay delivery fee on small orders?",
+      "expected": "P11",
+      "top_id": "P11",
+      "score": 0.6077483869918183,
+      "answer": "Gold members get free delivery on orders above 199 INR and priority handling of care tickets. Membership is granted to customers with 12 or more orders in the last 90 days. [P11]",
+      "ok": true
+    },
+    {
+      "q": "Nobody solved my issue for three days, who do I talk to?",
+      "expected": "P12",
+      "top_id": "P03",
+      "score": 0.31564159506491984,
+      "answer": "A missing or incorrect item must be reported within 2 hours of delivery. Care will either refund the value of the affected item or arrange a replacement delivery, whichever the customer prefers. [P03]",
+      "ok": false
+    },
+    {
+      "q": "What is the capital of Australia?",
+      "expected": "refuse",
+      "top_id": "P01",
+      "score": 0.06653324205733878,
+      "answer": "No policy found for this question.",
+      "ok": true
+    },
+    {
+      "q": "Recommend a good laptop under 60000 rupees",
+      "expected": "refuse",
+      "top_id": "P06",
+      "score": 0.17694836734672623,
+      "answer": "No policy found for this question.",
+      "ok": true
+    },
+    {
+      "q": "How do I invest in mutual funds?",
+      "expected": "refuse",
+      "top_id": "P02",
+      "score": 0.054547145851308036,
+      "answer": "No policy found for this question.",
+      "ok": true
+    }
+  ],
+  "example_prompt": "### Goal\nYou are the Swiggy Care Copilot. Answer the customer's question about an order or a care policy, using only the information in the Context section.\n\n### Context\n[P05] If money is deducted but the order is not confirmed, the amount is reversed automatically within 48 hours. If the reversal has not appeared after 48 hours, the customer should contact care with the transaction reference.\n[P06] Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. Customers with repeated refused deliveries may lose the cash option.\n[P07] An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled.\n\n### Constraint\n- Answer only from the Context. Do not use outside knowledge or guess.\n- Cite the source of every answer with its tag in square brackets: the policy ID (for example [P05]) or [MEMORY] for a remembered fact.\n- If the Context is marked INSUFFICIENT CONTEXT, or does not contain the answer, reply exactly: No policy found for this question.\n- Keep the answer under 80 words. Money is always in INR.\n\n### Format\n<answer in plain sentences, under 80 words> [<source tag>]\n\n### Example\nQuestion: How long does a UPI refund take?\nContext: [P02] Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days.\nAnswer: Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. [P02]\n\nQuestion: What is the capital of Australia?\nContext: INSUFFICIENT CONTEXT\nAnswer: No policy found for this question.\n\n### Question\nAmount debited from my UPI but the order did not go through"
+}

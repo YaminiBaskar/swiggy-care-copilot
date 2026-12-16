@@ -1,0 +1,4 @@
+{
+  "MIN_SCORE": 0.206,
+  "evidence": "The lowest top-1 score of a correctly retrieved in-scope question is 0.235 and the highest top-1 score of an out-of-scope question is 0.177. MIN_SCORE is set halfway between them, 0.206, so it separates the two groups with the widest margin on both sides."
+}

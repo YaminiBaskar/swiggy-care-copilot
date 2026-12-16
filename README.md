@@ -23,6 +23,7 @@ python -m src.train                # models/model_v1.pkl, model_v2.pkl, part_b_r
 python -m src.report_part_b        # docs/modelling_report.md, models/model_registry.md
 python -m src.train_text           # ticket classifiers, embeddings, models/ticket_router.json (downloads all-MiniLM-L6-v2 once)
 python -m src.report_part_c        # docs/text_report.md
+python -m src.report_part_d        # policy store, MIN_SCORE (models/rag_config.json), docs/rag_report.md
 ```
 
 ## Repository layout
