@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care Copilot</title>
+<style>
+  :root {
+    --ink: #1A1A1A; --muted: #6B7280; --line: #E5E7EB; --bg: #F4F6F8;
+    --violet: #7C5CFF; --deep: #5B3FE0; --soft: #F3F0FF; --ok: #0E9F6E; --warn: #D97706;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Lato, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px;
+           background: #14171A; color: #FFFFFF; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--deep), var(--violet));
+          display: grid; place-items: center; font-weight: 900; font-size: 18px; }
+  .brand h1 { font-size: 18px; margin: 0; font-weight: 700; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: #B8BEC8; }
+  .status { font-size: 12.5px; color: #D1D5DB; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #9CA3AF; }
+  .dot.on { background: #22C55E; box-shadow: 0 0 0 4px rgba(34, 197, 94, .18); }
+
+  main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; padding: 20px 28px 28px;
+         height: calc(100vh - 64px); }
+  .card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; min-height: 0; }
+  .card h2 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--deep); margin: 0; padding: 16px 20px 12px;
+             border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .card h2 button { font: inherit; font-size: 11px; letter-spacing: 1px; color: var(--muted); background: none; border: 1px solid var(--line);
+                    border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  .card h2 button:hover { border-color: var(--violet); color: var(--deep); }
+
+  /* chat */
+  #log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 82%; padding: 12px 16px; border-radius: 16px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; }
+  .user { align-self: flex-end; background: var(--ink); color: #FFFFFF; border-bottom-right-radius: 4px; }
+  .bot { align-self: flex-start; background: var(--soft); border: 1px solid #E4DEFF; border-bottom-left-radius: 4px; }
+  .bot.refuse { background: #FFF7ED; border-color: #FED7AA; }
+  .cite { display: inline-block; background: var(--violet); color: #FFFFFF; font-size: 12px; font-weight: 700; border-radius: 6px;
+          padding: 1px 7px; margin-left: 4px; vertical-align: 1px; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tools span { font-size: 11.5px; font-weight: 700; background: #FFFFFF; border: 1px solid #E4DEFF; color: var(--deep); border-radius: 999px; padding: 3px 9px; }
+  .typing { align-self: flex-start; color: var(--muted); font-size: 14px; }
+  .empty { margin: auto; text-align: center; color: var(--muted); max-width: 420px; }
+  .empty b { display: block; color: var(--ink); font-size: 20px; margin-bottom: 6px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; }
+  .chips button { font: inherit; font-size: 13px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 999px;
+                  padding: 7px 12px; cursor: pointer; color: #374151; }
+  .chips button:hover { border-color: var(--violet); color: var(--deep); }
+  form { display: flex; gap: 10px; padding: 14px 20px 18px; border-top: 1px solid var(--line); }
+  input, textarea { flex: 1; font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; }
+  input:focus, textarea:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(124, 92, 255, .15); }
+  .btn { font: inherit; font-weight: 700; font-size: 15px; background: var(--violet); color: #FFFFFF; border: none; border-radius: 12px;
+         padding: 0 20px; cursor: pointer; }
+  .btn:hover { background: var(--deep); }
+  .btn:disabled { opacity: .5; cursor: default; }
+
+  /* right column */
+  .side { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  .side .card:first-child { flex: 1; }
+  #trace { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .step { position: relative; padding: 0 0 16px 26px; }
+  .step::before { content: ""; position: absolute; left: 7px; top: 18px; bottom: 0; width: 2px; background: #E4DEFF; }
+  .step:last-child::before { display: none; }
+  .step .n { position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--violet); }
+  .step .th { font-size: 13.5px; color: #374151; line-height: 1.45; }
+  .step .ac { display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700;
+              background: #14171A; color: #FFFFFF; border-radius: 6px; padding: 2px 8px; margin: 6px 0; }
+  .step .ac.mem { background: var(--deep); }
+  .step .ac.ref { background: var(--warn); }
+  .step details summary { font-size: 12px; color: var(--muted); cursor: pointer; }
+  .step pre { font-size: 11.5px; background: var(--bg); border-radius: 8px; padding: 10px; overflow-x: auto; margin: 6px 0 0; max-height: 220px; }
+  .hint { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+  .triage { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .triage textarea { min-height: 70px; resize: vertical; }
+  .res { display: none; }
+  .res b { font-size: 16px; }
+  .bar { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--deep), var(--violet)); border-radius: 999px; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; height: auto; }
+    .card.chat { height: 72vh; }
+    #trace { max-height: 420px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">C</div>
+    <div><h1>Care Copilot</h1><p>Refund risk · ticket routing · policy answers · order checks</p></div>
+  </div>
+  <div class="status"><span class="dot" id="dot"></span><span id="status">Connecting…</span></div>
+</header>
+
+<main>
+  <section class="card chat">
+    <h2>Conversation <button id="reset" type="button">New conversation</button></h2>
+    <div id="log">
+      <div class="empty" id="empty"><b>Ask the care copilot</b>Mention an order ID like ORD000266, ask a policy question, or try one of the examples below. The assistant remembers the conversation.</div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <form id="f">
+      <input id="q" autocomplete="off" placeholder="Type a customer message…" maxlength="500">
+      <button class="btn" id="send">Send</button>
+    </form>
+  </section>
+
+  <div class="side">
+    <section class="card">
+      <h2>How it answered</h2>
+      <div id="trace"><p class="hint">Each answer shows the agent's steps here: what it thought, which tool it called, and what came back.</p></div>
+    </section>
+    <section class="card">
+      <h2>Route a ticket</h2>
+      <div class="triage">
+        <textarea id="tk" placeholder="Paste a support ticket, e.g. 'Money got debited twice but the order is not confirmed'"></textarea>
+        <button class="btn" id="tbtn" style="padding:12px">Classify</button>
+        <div class="res" id="tres"><span class="hint">Queue</span><br><b id="tcat"></b> <span class="hint" id="tconf"></span><div class="bar"><i id="tbar"></i></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  var EXAMPLES = [
+    "Hi, I am Aarav from Pune.",
+    "My order ORD000266 was very late.",
+    "Will I get any compensation for it?",
+    "How long does a UPI refund take?",
+    "Where is ORD00026?",
+    "Remind me which order I complained about and what is my name?"
+  ];
+  var session = "ui-" + Math.random().toString(36).slice(2, 10);
+  var log = document.getElementById("log"), q = document.getElementById("q"), send = document.getElementById("send");
+
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function withCite(t) { return esc(t).replace(/\[([A-Z0-9]+)\]$/, '<span class="cite">$1</span>'); }
+  function scroll() { log.scrollTop = log.scrollHeight; }
+
+  function add(cls, html) {
+    var e = document.getElementById("empty"); if (e) e.remove();
+    var d = document.createElement("div"); d.className = cls; d.innerHTML = html; log.appendChild(d); scroll(); return d;
+  }
+
+  function showTrace(trace) {
+    var box = document.getElementById("trace");
+    if (!trace || !trace.length) { box.innerHTML = '<p class="hint">No steps recorded.</p>'; return; }
+    box.innerHTML = trace.map(function (s) {
+      var a = s.action || "";
+      var cls = a.indexOf("memory.") === 0 ? "ac mem" : (a === "refuse" ? "ac ref" : "ac");
+      var obs = typeof s.observation === "string" ? s.observation : JSON.stringify(s.observation, null, 2);
+      return '<div class="step"><span class="n"></span><div class="th">' + esc(s.thought) + '</div>' +
+             '<span class="' + cls + '">' + esc(a) + '</span>' +
+             '<details><summary>Input and observation</summary><pre>' + esc(JSON.stringify(s.action_input)) + '\n\n' + esc(obs) + '</pre></details></div>';
+    }).join("");
+  }
+
+  function ask(text) {
+    add("msg user", esc(text || "(empty message)"));
+    var typing = add("typing", "Thinking…");
+    send.disabled = true;
+    fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: text, session_id: session }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        typing.remove();
+        if (!res.ok) { add("msg bot refuse", esc(res.j.detail ? JSON.stringify(res.j.detail) : "Something went wrong.")); return; }
+        var j = res.j, refused = (j.trace || []).some(function (s) { return s.action === "refuse"; }) ||
+                                 j.answer === "No policy found for this question.";
+        var tools = (j.tools_called || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
+        add("msg bot" + (refused ? " refuse" : ""), withCite(j.answer) +
+            (tools ? '<div class="tools">' + tools + "</div>" : "") +
+            '<div class="meta">Turn ' + esc(j.turn) + "</div>");
+        showTrace(j.trace);
+      })
+      .catch(function () { typing.remove(); add("msg bot refuse", "Could not reach the API. Is the server running?"); })
+      .finally(function () { send.disabled = false; q.focus(); });
+  }
+
+  document.getElementById("f").addEventListener("submit", function (e) { e.preventDefault(); var t = q.value; q.value = ""; ask(t); });
+  EXAMPLES.forEach(function (t) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = function () { ask(t); };
+    document.getElementById("chips").appendChild(b);
+  });
+  document.getElementById("reset").onclick = function () {
+    session = "ui-" + Math.random().toString(36).slice(2, 10);
+    log.innerHTML = '<div class="empty" id="empty"><b>New conversation</b>The assistant has forgotten the previous chat.</div>';
+    document.getElementById("trace").innerHTML = '<p class="hint">Each answer shows the agent\'s steps here.</p>';
+  };
+
+  document.getElementById("tbtn").onclick = function () {
+    var t = document.getElementById("tk").value;
+    fetch("/triage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        var box = document.getElementById("tres"); box.style.display = "block";
+        if (!res.ok) { document.getElementById("tcat").textContent = "Please type a ticket first."; document.getElementById("tconf").textContent = "";
+                       document.getElementById("tbar").style.width = "0"; return; }
+        document.getElementById("tcat").textContent = res.j.category.replace(/_/g, " ");
+        document.getElementById("tconf").textContent = Math.round(res.j.confidence * 100) + "% confidence";
+        document.getElementById("tbar").style.width = Math.round(res.j.confidence * 100) + "%";
+      });
+  };
+
+  fetch("/health").then(function (r) { return r.json(); }).then(function (h) {
+    document.getElementById("dot").classList.add("on");
+    document.getElementById("status").textContent = "Online · risk model " + h.model_version + " · threshold " + h.risk_threshold;
+  }).catch(function () { document.getElementById("status").textContent = "API offline"; });
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 """Part F: the Swiggy Care Copilot API (localhost only).
 
 Start:  uvicorn app:app --host 127.0.0.1 --port 8000
+UI:     http://127.0.0.1:8000/       (chat with the agent, see its steps, route a ticket)
 Docs:   http://127.0.0.1:8000/docs
 """
 from datetime import date
@@ -9,6 +10,7 @@ from typing import Literal, Optional
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.encoders import jsonable_encoder
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
 
 from src.agent import run_agent
@@ -68,6 +70,12 @@ class TicketIn(BaseModel):
 class AskIn(BaseModel):
     message: str
     session_id: str = Field(min_length=1, max_length=64)
+
+
+@app.get("/", include_in_schema=False)
+def ui():
+    """Browser UI for the copilot (ui/index.html): chat, agent trace and ticket routing."""
+    return FileResponse("ui/index.html")
 
 
 @app.get("/health")
