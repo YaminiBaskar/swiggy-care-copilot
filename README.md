@@ -96,6 +96,12 @@ Python 3.14 (macOS 14, Apple Silicon); exact package versions are pinned in requ
 - **DVC (data and model version control):** the data in `data/raw/` and `data/processed/` and the binary models in `models/` (`.pkl`, `.pt`) and the embeddings. They are large or binary, change with every rerun, and Git cannot diff them. DVC stores them outside Git and records a small hash file in Git, so each commit points to the exact data and model versions it used. (In this project they are committed to Git directly, as the brief requires everything to be in the repository; at production scale they would move to DVC.)
 - **Why code alone is not enough:** a model is the product of code *and* a specific data version. If the orders file changes (new rows, a fixed bug, a different generator run), the same training code produces different parameters, a different threshold and different metrics. Reproducing `model_v2.pkl` therefore needs the exact data version it was trained on, plus the pinned library versions and random_state=42.
 
+## Known issues and platform notes
+
+- **macOS and XGBoost:** XGBoost needs the OpenMP runtime. Install it with `brew install libomp`. If Homebrew cannot install it, point XGBoost at the copy bundled with PyTorch for the current terminal session: `export DYLD_FALLBACK_LIBRARY_PATH="$(python -c 'import torch, os; print(os.path.join(os.path.dirname(torch.__file__), "lib"))')"`. Only training needs XGBoost; `src/train.py` imports it inside the function that builds the model, so prediction, the agent and the API do not.
+- **macOS 14 and the Apple GPU (MPS):** the sentence-embedding model crashes on MPS with this PyTorch version, so `src/text.py` loads all-MiniLM-L6-v2 on the CPU (`device="cpu"`). For a model this small the difference in speed is negligible.
+- **First run downloads a model:** all-MiniLM-L6-v2 (about 90 MB) is downloaded once and cached; later runs work offline.
+
 ## Responsible AI checklist
 
 | Item | Status | Evidence |
